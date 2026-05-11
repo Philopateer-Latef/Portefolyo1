@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Philopateer Latef | Portfolio</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background: linear-gradient(135deg,#0a0a0a,#140021);
+color:white;
+overflow-x:hidden;
+cursor:none;
+}
+
+.cursor{
+width:12px;
+height:12px;
+background:#00f7ff;
+position:fixed;
+border-radius:50%;
+pointer-events:none;
+transform:translate(-50%,-50%);
+box-shadow:0 0 15px #00f7ff;
+z-index:9999;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+padding:15px 40px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+.nav-link{
+color:white;
+text-decoration:none;
+margin-left:20px;
+padding:5px 10px;
+transition:0.3s;
+position:relative;
+}
+
+.nav-link:hover{ color:#00f7ff; }
+.nav-link.active{ color:#00f7ff; }
+
+.nav-link.active::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-5px;
+width:100%;
+height:2px;
+background:#00f7ff;
+box-shadow:0 0 10px #00f7ff;
+border-radius:10px;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:60px;
+background:linear-gradient(90deg,#00f7ff,#a855f7);
+background-clip:text;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.typing{
+margin-top:10px;
+font-size:20px;
+color:#ccc;
+min-height:25px;
+}
+
+.hero p{
+margin:20px 0;
+max-width:500px;
+color:#aaa;
+}
+
+.btn{
+padding:10px 25px;
+margin:10px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+background:linear-gradient(90deg,#00f7ff,#a855f7);
+color:white;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 15px #00f7ff;
+}
+
+.section{
+padding:80px 20px;
+text-align:center;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+margin:20px auto;
+max-width:700px;
+}
+
+.profile-img{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:15px;
+border:2px solid #00f7ff;
+box-shadow:0 0 15px #00f7ff;
+}
+
+.skills{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.skill{
+margin:10px;
+padding:10px 20px;
+background:#1a1a2e;
+border-radius:20px;
+}
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:40px;
+}
+
+.project{
+background:rgba(255,255,255,0.05);
+padding:20px;
+border-radius:20px;
+transition:0.3s;
+}
+
+.project:hover{
+transform:translateY(-10px) scale(1.03);
+box-shadow:0 0 20px #a855f7;
+}
+
+/* CONTACT (UPDATED) */
+#contact .card p{
+margin:15px 0;
+font-size:18px;
+}
+
+#contact a{
+color:#00f7ff;
+text-decoration:none;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:20px;
+color:#aaa;
+}
+@media (max-width: 768px) {
+
+  body {
+    cursor: default;
+  }
+
+  .cursor {
+    display: none;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+  }
+
+  .nav-link {
+    margin-left: 10px;
+    font-size: 14px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    padding: 0 10px;
+  }
+
+  .hero p {
+    font-size: 14px;
+    padding: 0 15px;
+  }
+
+  .typing {
+    font-size: 14px;
+  }
+
+  .btn {
+    padding: 8px 18px;
+    font-size: 14px;
+  }
+
+  .section {
+    padding: 50px 15px;
+  }
+
+  .card {
+    margin: 10px;
+    padding: 20px;
+  }
+
+  .profile-img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .project {
+    padding: 15px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+
+<nav>
+<div>Philopateer Latef</div>
+<div>
+<a href="#about" class="nav-link">About</a>
+<a href="#projects" class="nav-link">Projects</a>
+<a href="#contact" class="nav-link">Contact</a>
+</div>
+</nav>
+
+<section class="hero">
+<h1>Hi, I'm Philopateer Latef</h1>
+<div class="typing" id="typing"></div>
+<p>I build modern, interactive and visually stunning web experiences.</p>
+
+<div>
+<button class="btn" onclick="scrollToSection('projects')">View Projects</button>
+<button class="btn" onclick="scrollToSection('contact')">Contact Me</button>
+</div>
+</section>
+
+<section id="about" class="section">
+<h2>About Me</h2>
+<div class="card">
+<img src="9.jpg" class="profile-img">
+
+<p>I am passionate about programming and building modern websites.</p>
+
+<div class="skills">
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">JavaScript</div>
+<div class="skill">React</div>
+</div>
+
+<p>🚀 10+ Projects | 💻 Frontend Developer</p>
+</div>
+</section>
+
+<section id="projects" class="section">
+<h2>Projects</h2>
+
+<div class="projects">
+<div class="project">
+<h3>IQ-test</IQ-test></h3>
+<p>An IQ test measures intelligence through logic, memory, and problem-solving, giving a score compared to others.</p>
+<button class="btn" onclick="window.open('https://philopateer-latef.github.io/IQ-Test7/')">Visit</button>
+</div>
+
+<div class="project">
+<h3>Medical Laboratory</h3>
+<p>A Medical Laboratory providing accurate and fast diagnostic tests using modern technology to ensure reliable results for better healthcare.</p>
+<button class="btn" onclick="window.open('https://philopateer-latef.github.io/-9/')">Visit</button>
+</div>
+
+<div class="project">
+<h3>Calculator</IQ-test></h3>
+<p>A modern web calculator built with HTML, CSS, and JavaScript. It supports basic math operations, has a clean Casio-style design, responsive layout, dark mode, and calculation history.</p>
+<button class="btn" onclick="window.open('https://philopateer-latef.github.io/-8/')">Visit</button>
+</div>
+
+<div class="project">
+<h3>🎌 Anime Gallery Pro</h3>
+<p>A modern responsive image gallery where users can upload, view, and organize images with a clean and interactive design, optimized for both mobile and desktop.</p>
+<button class="btn" onclick="window.open('https://philopateer-latef.github.io/-5/')">Visit</button>
+</div>
+
+<div class="project">
+<h3>📱 Smart Planner</h3>
+<p>A responsive task planner app to add, manage, and track daily tasks with a clean UI and smooth animations.</p>
+<button class="btn" onclick="window.open('https://philopateer-latef.github.io/-27/')">Visit</button>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT UPDATED -->
+<section id="contact" class="section">
+<h2>Contact Me</h2>
+
+<div class="card">
+<p>📧 Email: <a href="mailto:philo22122010@gmail.com">philo22122010@gmail.com</a></p>
+<p>📱 Phone: <a href="tel:01505857982">01505857982</a></p>
+</div>
+
+</section>
+
+<footer>
+© 2026 Philopateer Latef - All Rights Reserved
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.querySelector(".cursor");
+document.addEventListener("mousemove", e=>{
+cursor.style.left = e.clientX + "px";
+cursor.style.top = e.clientY + "px";
+});
+
+// TYPING
+const text = "Frontend Developer | UI Designer | Creative Coder";
+let i = 0;
+const typingEl = document.getElementById("typing");
+
+function type(){
+if(i < text.length){
+typingEl.innerHTML += text.charAt(i);
+i++;
+setTimeout(type,50);
+}
+}
+type();
+
+// SCROLL
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+// ACTIVE LINKS
+const links = document.querySelectorAll(".nav-link");
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", ()=>{
+let current = "";
+
+sections.forEach(sec=>{
+if(scrollY >= sec.offsetTop - 150){
+current = sec.getAttribute("id");
+}
+});
+
+links.forEach(link=>{
+link.classList.remove("active");
+if(link.getAttribute("href").includes(current)){
+link.classList.add("active");
+}
+});
+});
+</script>
+
+</body>
+</html>
